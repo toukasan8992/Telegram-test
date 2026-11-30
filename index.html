@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha Carteira • Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <div class="top">
+      <div class="brand"><span class="coin">₿</span><div><b>MINHA CARTEIRA</b><small>Carteira de demonstração</small></div></div>
+      <span class="pill">MODO TESTE</span>
+    </div>
+
+    <section class="warning">
+      <b>Ambiente de demonstração</b>
+      <p>Os depósitos são créditos fictícios e os saques não enviam Pix. Não use dinheiro real nem dados bancários reais aqui.</p>
+    </section>
+
+    <section class="balance-card">
+      <div class="muted">SALDO DISPONÍVEL</div>
+      <div class="balance" id="balance">R$ 0,00</div>
+      <div class="user-id">ID DA SESSÃO: <strong id="userId">{{ user_id }}</strong></div>
+    </section>
+
+    <section class="actions">
+      <article class="panel">
+        <h2>Adicionar saldo</h2>
+        <p>Simule um depósito. A taxa de demonstração é R$ 5,00.</p>
+        <label for="depositAmount">Valor fictício (R$)</label>
+        <input id="depositAmount" type="number" min="5.01" step="0.01" placeholder="Ex.: 50,00">
+        <div class="calc" id="depositCalc">Você receberia: R$ 0,00 após a taxa.</div>
+        <button id="depositBtn">Simular depósito</button>
+      </article>
+
+      <article class="panel">
+        <h2>Solicitar saque</h2>
+        <p>Mínimo R$ 25,00. Taxa de 20% sobre o valor solicitado.</p>
+        <label for="withdrawAmount">Valor do saque (R$)</label>
+        <input id="withdrawAmount" type="number" min="25" step="0.01" placeholder="Ex.: 25,00">
+        <label for="pixKey">Chave Pix fictícia</label>
+        <input id="pixKey" type="text" maxlength="150" placeholder="Use um dado inventado no teste">
+        <div class="calc" id="withdrawCalc">Taxa: R$ 0,00 • Líquido: R$ 0,00</div>
+        <button class="secondary" id="withdrawBtn">Registrar saque de teste</button>
+      </article>
+    </section>
+
+    <section class="panel history">
+      <div class="history-head"><h2>Movimentações</h2><button class="refresh" id="refreshBtn">Atualizar</button></div>
+      <div id="transactions" class="empty">Nenhuma movimentação ainda.</div>
+    </section>
+    <div id="notice" role="status"></div>
+    <footer>Protótipo técnico • Sem custódia ou movimentação de dinheiro real</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
