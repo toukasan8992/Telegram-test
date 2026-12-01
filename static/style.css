@@ -10,6 +10,7 @@
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.panel{background:#121d2e;border:1px solid #27374d;border-radius:17px;padding:20px}
 h2{font-size:16px;margin:0 0 8px}.panel p{color:#9eacc0;font-size:12px;line-height:1.5;margin:0 0 17px}
 label{display:block;font-size:12px;color:#c2cddd;margin:12px 0 7px}
+.logo-img{width:42px;height:42px;border-radius:13px;object-fit:cover;}
 input{width:100%;background:#0b1422;border:1px solid #34465e;border-radius:10px;padding:12px;color:#fff;font-size:15px;outline:none}
 input:focus{border-color:#d4ae59}.calc{font-size:12px;color:#e7c878;margin:12px 0;min-height:18px}
 button{width:100%;border:0;border-radius:10px;padding:13px;background:linear-gradient(100deg,#e6c16c,#b98932);color:#211805;font-weight:800;cursor:pointer}
